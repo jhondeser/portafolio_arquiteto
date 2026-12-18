@@ -1,26 +1,140 @@
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Forest greens */
+  --color-forest-950: #050a05;
+  --color-forest-900: #0a1209;
+  --color-forest-800: #111e10;
+  --color-forest-700: #1a2e1a;
+  --color-forest-600: #243d24;
+  --color-forest-500: #2d4a2d;
+  --color-forest-400: #3d6b3d;
+
+  /* Sage greens */
+  --color-sage-950: #1a2a1a;
+  --color-sage-900: #2a3d2a;
+  --color-sage-800: #3d5c3d;
+  --color-sage-700: #4e7550;
+  --color-sage-600: #5c7a5c;
+  --color-sage-500: #7a9e7a;
+  --color-sage-400: #94b894;
+  --color-sage-300: #b0cdb0;
+  --color-sage-200: #cce0cc;
+
+  /* Stone / warm earth */
+  --color-stone-900: #3d3028;
+  --color-stone-800: #5a4838;
+  --color-stone-700: #7a6448;
+  --color-stone-600: #8b7355;
+  --color-stone-500: #a08060;
+  --color-stone-400: #b89870;
+  --color-stone-300: #c8ac88;
+
+  /* Warm beige */
+  --color-beige-900: #4a4438;
+  --color-beige-800: #6b6050;
+  --color-beige-700: #8a7c6a;
+  --color-beige-600: #a89882;
+  --color-beige-500: #c4b89a;
+  --color-beige-400: #d4c9b0;
+  --color-beige-300: #e0d8c8;
+  --color-beige-200: #ede8dc;
+  --color-beige-100: #f5f2eb;
+
+  /* Ink */
+  --color-ink-900: #0a0c0a;
+  --color-ink-800: #111411;
+  --color-ink-700: #1a1e1a;
+
+  /* Fonts */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: Inter, system-ui, sans-serif;
+
+  /* Animations */
+  --animate-grain: grain 8s steps(10) infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -3%); }
+  20% { transform: translate(-4%, 1%); }
+  30% { transform: translate(2%, -4%); }
+  40% { transform: translate(-1%, 3%); }
+  50% { transform: translate(3%, 1%); }
+  60% { transform: translate(-3%, 2%); }
+  70% { transform: translate(1%, -1%); }
+  80% { transform: translate(-2%, 4%); }
+  90% { transform: translate(4%, -2%); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0a1209;
+  color: #e0d8c8;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Animated grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: -200%;
+  width: 400%;
+  height: 400%;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+
+/* Scroll reveal utilities */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* Organic gradient divider */
+.organic-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(122, 158, 122, 0.25) 30%,
+    rgba(122, 158, 122, 0.45) 50%,
+    rgba(122, 158, 122, 0.25) 70%,
+    transparent 100%
+  );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0a1209; }
+::-webkit-scrollbar-thumb { background: #3d6b3d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5c7a5c; }
